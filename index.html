@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAZEL DRIVER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f4f8;color:#172033}
+header{background:#142b49;color:white;padding:22px 18px}
+header h1{margin:0;font-size:24px}
+header p{margin:7px 0 0;color:#cbd8e8;font-size:13px}
+main{max-width:700px;margin:auto;padding:16px}
+.panel,.card{background:white;border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #142b4910}
+h2{font-size:18px;margin:0 0 14px}
+label{font-size:13px;color:#58677b}
+select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #d6deea;font-size:15px;margin-top:8px}
+button{background:#1768c5;color:white;border:0;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:15px}
+nav button{margin:0;background:white;color:#243750;border:1px solid #dce3ed}
+nav button.active{background:#1768c5;color:white}
+.section{display:none}
+.section.active{display:block}
+.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf0f5}
+.stat:last-child{border:0}
+.small{font-size:12px;color:#778397}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:11px 7px;border-bottom:1px solid #e8edf3;text-align:left}
+th{color:#53647a}
+.empty{padding:24px;text-align:center;color:#7b8798;background:#f7f9fc;border-radius:10px}
+footer{text-align:center;color:#8792a2;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🚐 GAZEL DRIVER</h1>
+<p>Электрон логистика ва ҳайдовчилар тизими</p>
+</header>
+
+<main>
+<div class="panel">
+<h2>Кириш кабинети</h2>
+<label>Кабинетни танланг</label>
+<select id="role" onchange="changeRole()">
+<option value="admin">Администратор</option>
+<option value="1">Газел № 1</option>
+<option value="2">Газел № 2</option>
+<option value="3">Газел № 3</option>
+<option value="4">Газел № 4</option>
+<option value="5">Газел № 5</option>
+</select>
+<p class="small" id="welcome">Администратор кабинети — барча маълумотлар.</p>
+</div>
+
+<nav>
+<button class="active" onclick="showTab('home',this)">🏠 Бош саҳифа</button>
+<button onclick="showTab('map',this)">📍 Харита</button>
+<button onclick="showTab('table',this)">📋 Жадвал</button>
+<button onclick="showTab('ttn',this)">📄 ТТН</button>
+<button onclick="showTab('invoice',this)">🧾 Счёт-фактура</button>
+<button onclick="showTab('qr',this)">▦ QR-код</button>
+</nav>
+
+<section id="home" class="section active">
+<div class="card">
+<h2>Бошқарув панели</h2>
+<div class="stat"><span>Ҳайдовчилар</span><b>5 та</b></div>
+<div class="stat"><span>Хариталар</span><b>Тайёрланади</b></div>
+<div class="stat"><span>Буюртмалар</span><b>0</b></div>
+<div class="stat"><span>Ҳужжатлар</span><b>0</b></div>
+</div>
+<div class="card">
+<h2>Иш тартиби</h2>
+<p>1. Ҳайдовчини танлаш.</p>
+<p>2. Унга харита ва жадвал бириктириш.</p>
+<p>3. ТТН ва счёт-фактурани қўшиш.</p>
+<p>4. Шахсий кириш бериш.</p>
+</div>
+</section>
+
+<section id="map" class="section">
+<div class="card">
+<h2>📍 Менинг харитам</h2>
+<div class="empty">Ҳозирча харита юкланмаган.<br>Администратор маршрут қўшади.</div>
+</div>
+</section>
+
+<section id="table" class="section">
+<div class="card">
+<h2>📋 Накладной жадвали</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>№</th><th>ТТН коди</th><th>Манзил</th></tr></thead>
+<tbody><tr><td colspan="3">Ҳозирча маълумот йўқ</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="ttn" class="section">
+<div class="card">
+<h2>📄 Транспорт ҳужжатлари</h2>
+<div class="empty">ТТН файллари ҳозирча юкланмаган.</div>
+</div>
+</section>
+
+<section id="invoice" class="section">
+<div class="card">
+<h2>🧾 Счёт-фактура</h2>
+<div class="empty">Счёт-фактура файллари ҳозирча юкланмаган.</div>
+</div>
+</section>
+
+<section id="qr" class="section">
+<div class="card">
+<h2>▦ Шахсий QR-код</h2>
+<div class="empty">Ҳайдовчилар учун QR-кодлар кейинги босқичда яратилади.</div>
+</div>
+</section>
+
+</main>
+
+<footer>GAZEL DRIVER © 2026</footer>
+
+<script>
+function showTab(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function changeRole(){
+let r=document.getElementById('role').value;
+let w=document.getElementById('welcome');
+w.textContent=r==='admin'?
+'Администратор кабинети — барча маълумотлар.':
+'Газел № '+r+' ҳайдовчиси кабинети — шахсий маълумотлар.';
+}
+</script>
+</body>
+  </html>
+  
